@@ -36,7 +36,7 @@ jobs:
           fi
 
       - name: Build production bundle
-        run: npm run build
+        run: npm run build -- --base=./
 
       - name: Disable Jekyll processing
         run: touch dist/.nojekyll
