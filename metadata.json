@@ -1,0 +1,6 @@
+{
+  "name": "QuestSlice",
+  "description": "Tablet-optimized Multi-Page PDF Topic Slicer and Image Occlusion study studio powered by PDF.js and IndexedDB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

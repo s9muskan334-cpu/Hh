@@ -1,0 +1,560 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-950: #0f0a19;
+  --color-obsidian-900: #140d21;
+  --color-obsidian-850: #191128;
+  --color-obsidian-800: #231738;
+  --color-obsidian-700: #31214f;
+  --color-neon-pink: #ec4899;
+  --color-neon-rose: #f43f5e;
+  --color-amethyst: #a855f7;
+  --color-quest-emerald: #10b981;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0f0a19;
+    color: #f3ecff;
+    overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Custom royal-violet scrollbar for tablet/desktop workspaces */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #130c20;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a275c;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #553885;
+}
+
+/* Glowing laser markers for Topic Start (Emerald) and Topic End (Neon Rose/Crimson) */
+.laser-start {
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.85), 0 0 22px rgba(16, 185, 129, 0.45);
+}
+
+.laser-end {
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.9), 0 0 24px rgba(236, 72, 153, 0.55);
+}
+
+/* Crisp Royal Purple & Neon Pink Mystery-Tile reveal dissolve animation */
+@keyframes tileDissolve {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 0px rgba(236, 72, 153, 0));
+  }
+  38% {
+    opacity: 0.94;
+    transform: scale(1.035);
+    filter: brightness(1.6) drop-shadow(0 0 14px rgba(236, 72, 153, 0.75));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: brightness(1.9) blur(3px);
+  }
+}
+
+@keyframes tileSeal {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-tile-dissolve {
+  animation: tileDissolve 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tile-seal {
+  animation: tileSeal 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes targetPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.85))
+      drop-shadow(0 0 18px rgba(244, 63, 94, 0.55));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(244, 63, 94, 1))
+      drop-shadow(0 0 30px rgba(236, 72, 153, 0.85));
+  }
+}
+
+.animate-target-pulse {
+  animation: targetPulse 1.7s ease-in-out infinite;
+}
+
+/* Crisp Neon-Pink Energy Pulse + Tile Shatter Dissolve on Reveal */
+@keyframes tileShatter {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) drop-shadow(0 0 0px rgba(236, 72, 153, 0));
+  }
+  28% {
+    opacity: 0.98;
+    transform: scale(1.06) rotate(-0.8deg);
+    filter: brightness(1.85) drop-shadow(0 0 18px rgba(236, 72, 153, 0.95))
+      drop-shadow(0 0 32px rgba(244, 63, 94, 0.7));
+  }
+  65% {
+    opacity: 0.55;
+    transform: scale(1.12) rotate(0.9deg);
+    filter: brightness(2.2) blur(1.5px) drop-shadow(0 0 24px rgba(168, 85, 247, 0.9));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22) rotate(1.5deg);
+    filter: brightness(2.4) blur(5px);
+  }
+}
+
+.animate-tile-shatter {
+  animation: tileShatter 270ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes neonRingBurst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.75);
+    stroke-width: 7px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+    stroke-width: 1px;
+  }
+}
+
+.animate-neon-ring-burst {
+  animation: neonRingBurst 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes comboPop {
+  0% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-combo-pop {
+  animation: comboPop 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes xpFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+.animate-xp-float {
+  animation: xpFloat 1200ms ease-out forwards;
+}
+
+/* Gold Unlock: Critical Recall Golden Particle Spark Burst */
+@keyframes goldSparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  70% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--spark-dx, 0px), var(--spark-dy, -36px)) scale(0.2);
+  }
+}
+
+.animate-gold-spark {
+  animation: goldSparkBurst 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Diamond Unlock: 5x Combo Animated Neon Crimson/Rose Flame Border */
+@keyframes flameBorderPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.95),
+      0 0 22px rgba(244, 63, 94, 0.72),
+      0 0 44px rgba(236, 72, 153, 0.45),
+      0 0 64px rgba(251, 146, 60, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 1),
+      0 0 32px rgba(244, 63, 94, 0.92),
+      0 0 58px rgba(236, 72, 153, 0.65),
+      0 0 82px rgba(251, 191, 36, 0.36);
+  }
+}
+
+.animate-flame-border {
+  animation: flameBorderPulse 1.35s ease-in-out infinite;
+}
+
+/* Heroic Unlock: Pulsing Heroic Crown Aura Glow on Top Crest */
+@keyframes heroicAuraPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.9))
+      drop-shadow(0 0 14px rgba(251, 191, 36, 0.65));
+  }
+  50% {
+    filter: drop-shadow(0 0 11px rgba(236, 72, 153, 1))
+      drop-shadow(0 0 22px rgba(251, 191, 36, 0.92));
+  }
+}
+
+.animate-heroic-aura {
+  animation: heroicAuraPulse 1.8s ease-in-out infinite;
+}
+
+/* Clutch Recall Pulse: brief golden "CLUTCH" badge flash on Red card recovery */
+@keyframes clutchBadgePop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.65);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.12);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-7px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.92);
+  }
+}
+
+.animate-clutch-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: clutchBadgePop 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Daily Growing Tree gentle ±1.5deg ambient wind sway, spring growth, root energy orb & Heroic fruit-drop physics */
+@keyframes treeSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-tree-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: treeSway 4.8s ease-in-out infinite;
+}
+
+@keyframes treeGrowSpring {
+  0% {
+    transform: scale(0.86);
+    filter: brightness(1.25);
+  }
+  45% {
+    transform: scale(1.07);
+    filter: brightness(1.35) drop-shadow(0 0 14px rgba(236, 72, 153, 0.5));
+  }
+  74% {
+    transform: scale(0.98);
+    filter: brightness(1.08);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-tree-grow-spring {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: treeGrowSpring 760ms cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+@keyframes rootOrbFlow {
+  0% {
+    opacity: 0;
+    transform: translate(0px, -110px) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(0px, -84px) scale(1.15);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0px, 8px) scale(1.9);
+  }
+}
+
+.animate-root-orb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rootOrbFlow 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes canopyPetalBurst {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px) scale(0.4) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(calc(var(--petal-dx, 0px) * 0.25), calc(var(--petal-dy, -24px) * 0.25))
+      scale(1.1) rotate(calc(var(--petal-rot, 45deg) * 0.3));
+  }
+  78% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--petal-dx, 0px), var(--petal-dy, -40px)) scale(0.35)
+      rotate(var(--petal-rot, 90deg));
+  }
+}
+
+.animate-canopy-petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: canopyPetalBurst 1250ms cubic-bezier(0.16, 1, 0.3, 1) var(--petal-delay, 0ms) forwards;
+}
+
+@keyframes ripeFruitFallBounce {
+  0% {
+    opacity: 0;
+    transform: translate(0px, -74px) scale(0.55);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(0px, -70px) scale(1.12);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(4px, 0px) scale(1.06, 0.9);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(7px, -16px) scale(0.96, 1.05);
+  }
+  88% {
+    opacity: 1;
+    transform: translate(9px, 0px) scale(1.04, 0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(10px, -3px) scale(1);
+  }
+}
+
+.animate-ripe-fruit-fall {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripeFruitFallBounce 1150ms cubic-bezier(0.28, 0.84, 0.42, 1) 240ms both;
+}
+
+@keyframes fruitGlideToOrchard {
+  0% {
+    opacity: 0;
+    transform: translateY(-38px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-28px) scale(1.15);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(4px) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+}
+
+.animate-orchard-glide {
+  animation: fruitGlideToOrchard 950ms cubic-bezier(0.22, 1, 0.36, 1) 1180ms both;
+}
+
+@keyframes orchardSlotArrive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+    transform: scale(1);
+  }
+  45% {
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.7), 0 0 22px rgba(236, 72, 153, 0.55);
+    transform: scale(1.07);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 0 12px rgba(251, 191, 36, 0.22);
+    transform: scale(1);
+  }
+}
+
+.animate-orchard-slot-arrive {
+  animation: orchardSlotArrive 850ms cubic-bezier(0.22, 1, 0.36, 1) 1850ms both;
+}
+
+@keyframes fruitDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fruit-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fruitDrop 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bloomGlow {
+  0%,
+  100% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.75));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95));
+  }
+}
+
+.animate-bloom-glow {
+  animation: bloomGlow 2.4s ease-in-out infinite;
+}
+
+/* Rank-Driven Full-App Theme Surface & Header Styles */
+.sq-app-shell {
+  background: var(--sq-bg-gradient, #0f0a19);
+  background-color: var(--sq-bg-color, #0f0a19);
+  transition: background-color 450ms ease, background 450ms ease;
+}
+
+.sq-header-bar {
+  background-color: var(--sq-header-bg, rgba(20, 13, 33, 0.92));
+  border-color: var(--sq-surface-border, rgba(216, 180, 254, 0.14));
+  transition: background-color 450ms ease, border-color 450ms ease;
+}
+
+.sq-rank-surface {
+  background-color: var(--sq-surface-bg, #191128);
+  border-color: var(--sq-surface-border, rgba(216, 180, 254, 0.14));
+  box-shadow: var(--sq-surface-glow, none);
+  transition: background-color 450ms ease, border-color 450ms ease, box-shadow 450ms ease;
+}
+
+.sq-rank-surface-deep {
+  background-color: var(--sq-surface-deep-bg, #130c21);
+  transition: background-color 450ms ease;
+}
+
+/* Heroic Rank Ambient Starlight Particle Drift */
+@keyframes starlightDrift {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0px) scale(0.85);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translateY(-10px) scale(1.2);
+  }
+}
+
+.animate-starlight-drift {
+  animation: starlightDrift var(--star-dur, 4.6s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-dissolve,
+  .animate-tile-seal,
+  .animate-target-pulse,
+  .animate-tile-shatter,
+  .animate-neon-ring-burst,
+  .animate-combo-pop,
+  .animate-xp-float,
+  .animate-gold-spark,
+  .animate-clutch-badge,
+  .animate-flame-border,
+  .animate-heroic-aura,
+  .animate-tree-sway,
+  .animate-tree-grow-spring,
+  .animate-root-orb,
+  .animate-canopy-petal,
+  .animate-ripe-fruit-fall,
+  .animate-orchard-glide,
+  .animate-orchard-slot-arrive,
+  .animate-fruit-drop,
+  .animate-bloom-glow,
+  .animate-starlight-drift {
+    animation-duration: 1ms;
+  }
+}
