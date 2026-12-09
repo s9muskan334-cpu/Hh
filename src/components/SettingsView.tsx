@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
   Snowflake,
   Sparkles,
+  Upload,
 } from 'lucide-react';
 import { exportSecondQuestBackup, importSecondQuestBackup } from '../lib/backup';
 import {
@@ -305,7 +306,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <input
         ref={importInputRef}
         type="file"
-        accept="application/json,.json"
+        accept=".json,application/json,text/plain"
         onChange={handleImportFileChange}
         className="hidden"
       />
@@ -868,41 +869,46 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </div>
 
-      {/* 5. Backup & Offline PWA */}
+      {/* 5. Backup & Restore */}
       <div className="sq-rank-surface rounded-2xl border p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-white">Backup &amp; Restore</h3>
+            <h3 className="text-base font-bold text-white">Backup and Restore</h3>
             <p className="mt-1 text-xs leading-relaxed text-purple-300/75">
-              Your decks, cards, and study progress save automatically in real time. Download a
-              single dated backup file anytime for safekeeping or moving to another device.
+              Save all your decks, sliced topic cards, masks, FSRS-5 schedules, review history,
+              orchard trees, and settings into one single backup file in your Downloads folder, or
+              pick a saved backup file from your tablet to restore everything.
             </p>
           </div>
           <PWAInstallButton compact />
         </div>
 
-        <div className="mt-5 flex flex-col items-center gap-2.5 sm:items-start">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={handleExport}
             disabled={backupBusy !== null}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-500 px-5 text-sm font-bold text-white shadow-[0_0_18px_rgba(236,72,153,0.28)] transition-all hover:from-pink-500 hover:to-rose-400 disabled:opacity-50 sm:w-auto sm:min-w-[210px] whitespace-nowrap"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-500 px-5 text-sm font-bold text-white shadow-[0_0_18px_rgba(236,72,153,0.28)] transition-all hover:from-pink-500 hover:to-rose-400 disabled:opacity-50 sm:w-auto sm:min-w-[200px] whitespace-nowrap"
           >
             {backupBusy === 'export' ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <Download className="h-4 w-4" />
             )}
-            Save Backup
+            Download Backup
           </button>
 
           <button
             type="button"
             onClick={() => importInputRef.current?.click()}
             disabled={backupBusy !== null}
-            className="inline-flex h-9 items-center gap-1.5 px-1 text-xs font-medium text-purple-300/80 underline decoration-purple-400/40 underline-offset-4 transition-colors hover:text-pink-300 hover:decoration-pink-400/70 disabled:opacity-50"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-purple-400/35 bg-[#24163d] px-5 text-sm font-bold text-purple-100 transition-all hover:border-pink-400/55 hover:bg-[#2f1d50] hover:text-white disabled:opacity-50 sm:w-auto sm:min-w-[200px] whitespace-nowrap"
           >
-            {backupBusy === 'import' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            {backupBusy === 'import' ? (
+              <Loader2 className="h-4 w-4 animate-spin text-pink-400" />
+            ) : (
+              <Upload className="h-4 w-4 text-pink-400" />
+            )}
             Restore Backup
           </button>
         </div>
